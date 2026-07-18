@@ -1,0 +1,69 @@
+1. What is the difference between forEach and for...of? When would you use each?
+
+forEach is an array method that executes a callback function for every element. It cannot be stopped using break or continue, and it does not work well with await.
+for...of is a loop that iterates over iterable objects like arrays and strings. It supports break, continue, and await.
+Example:
+const arr = [1, 2, 3];
+
+arr.forEach(num => console.log(num));
+
+for (const num of arr) {
+  console.log(num);
+}
+When to use:
+Use forEach for simple iteration.
+Use for...of when you need break, continue, or asynchronous operations.
+
+
+
+2. What is hoisting and what is the Temporal Dead Zone (TDZ)? Explain with examples.
+Hoisting is JavaScript's behavior of moving declarations to the top of their scope before execution.
+var is hoisted and initialized with undefined.
+let and const are hoisted but stay in the Temporal Dead Zone (TDZ) until their declaration is reached.
+
+Example:
+console.log(a);
+var a = 10;
+console.log(b); 
+let b = 20;
+The second example throws an error because b is in the TDZ.
+
+
+3. What are the main differences between == and ===?
+== (loose equality) compares values after type coercion.
+=== (strict equality) compares both value and type without type conversion.
+Example:
+5 == "5"   
+5 === "5"  
+It is generally recommended to use === to avoid unexpected results.
+
+
+
+
+4. Explain how try-catch works and why it is important in async operations.
+try-catch is used to handle errors without stopping the program.
+In asynchronous code, it catches errors from await operations.
+Example:
+async function getData() {
+  try {
+    const response = await fetch("https://api.");
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.log("Error:", error.message);
+  }
+}
+It is important because it prevents application crashes and allows graceful error handling.
+
+
+
+5. What's the difference between type conversion and coercion? Provide examples of each.
+Type conversion is converting a value from one type to another explicitly by the programmer.
+Type coercion is automatic type conversion performed by JavaScript.
+Type Conversion Example:
+Number("123");
+String(123);   
+Type Coercion Example:
+"5" + 2;
+"5" - 2;
+Type conversion is intentional, while coercion happens automatically by JavaScript.
